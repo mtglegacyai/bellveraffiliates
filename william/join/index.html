@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
 <title>Get the Bellver Card info | William Boles</title>
-<meta name="description" content="Watch William's short Bellver Card video, leave your email and WhatsApp number, and he will send you the free guide and help you get started.">
+<meta name="description" content="Watch William's short Bellver Card video, leave your name and WhatsApp number, and he will send you the free guide and help you get started.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://bellveraffiliates.com/william/join/">
 <meta name="author" content="William Boles">
@@ -73,9 +73,8 @@ html:root{--faint:#768e82}
    <h2 id="lc-h">Get the free info</h2>
    <p class="sub">The guide, the videos and my personal help. No cost, no pressure.</p>
    <label class="lc-f"><span>First name</span><input name="name" autocomplete="given-name" required></label>
-   <label class="lc-f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
    <label class="lc-f"><span>WhatsApp number</span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567" required><small>With your country code, so I can message you.</small></label>
-   <label class="lc-ok"><input type="checkbox" name="ok" required><span>I agree that William Boles may contact me by email and WhatsApp about the Bellver Card. I can ask him to stop at any time.</span></label>
+   <label class="lc-ok"><input type="checkbox" name="ok" required><span>I agree that William Boles may contact me on WhatsApp about the Bellver Card. I can ask him to stop at any time.</span></label>
    <p class="lc-err" id="lc-err" role="alert"></p>
    <button class="btn btn-go" type="submit">Send me the info</button>
   </form>
@@ -97,22 +96,21 @@ html:root{--faint:#768e82}
 /* Lead form: sends to William's Google Form. Fill in FORM below once his form exists.
    Until then (or if Google cannot be reached) the details open in a WhatsApp chat to William, so no lead is lost. */
 (function(){
-  var FORM={action:'',name:'',email:'',whatsapp:''}; /* e.g. action:'https://docs.google.com/forms/d/e/XXXX/formResponse', name:'entry.123' */
+  var FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSfFMUan06AElbY3QoR1K5iz1c75O8KclK4giTvNTMPfJRnygA/formResponse',name:'entry.1170191655',whatsapp:'entry.330464706'}; /* William's form 'BELLVER LEAD PAGE': First Name, WhatsApp Number */
   var WA='593999863936';
   var f=document.getElementById('lc-form'), err=document.getElementById('lc-err'), done=document.getElementById('lc-done');
   function show(m){err.textContent=m;err.style.display='block';}
   function finish(){f.style.display='none';done.style.display='block';done.focus();}
   f.addEventListener('submit',function(e){
     e.preventDefault(); err.style.display='none';
-    var n=f.name.value.trim(), m=f.email.value.trim(), w=f.whatsapp.value.trim();
+    var n=f.name.value.trim(), w=f.whatsapp.value.trim();
     if(!n) return show('Please type your first name.');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return show('Please check your email address.');
     if(w.replace(/\D/g,'').length<8) return show('Please type your WhatsApp number with your country code.');
     if(!f.ok.checked) return show('Please tick the box so William may contact you.');
     var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending...';
-    function viaWhatsApp(){ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi William, I watched your video and would like the Bellver Card info.\nName: '+n+'\nEmail: '+m+'\nWhatsApp: '+w),'_blank'); finish(); }
+    function viaWhatsApp(){ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi William, I watched your video and would like the Bellver Card info.\nName: '+n+'\nWhatsApp: '+w),'_blank'); finish(); }
     if(!FORM.action){ viaWhatsApp(); return; }
-    var body=new URLSearchParams(); body.append(FORM.name,n); body.append(FORM.email,m); body.append(FORM.whatsapp,w);
+    var body=new URLSearchParams(); body.append(FORM.name,n); body.append(FORM.whatsapp,w);
     fetch(FORM.action,{method:'POST',mode:'no-cors',body:body}).then(finish).catch(viaWhatsApp);
   });
 })();
