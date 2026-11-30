@@ -45,6 +45,7 @@ html:root{--faint:#768e82}
 .lc-f input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#fff;background:#06120c;border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px}
 .lc-f input:focus{outline:none;border-color:#34cc88;box-shadow:0 0 0 3px rgba(52,204,136,.25)}
 .lc-f small{display:block;color:var(--faint);margin-top:5px;font-size:.78rem;line-height:1.45}
+.lc-file{padding:10px!important;color:var(--soft)!important}
 .lc-ok{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:.85rem;line-height:1.5;margin:4px 0 16px}
 .lc-ok input{width:20px;height:20px;margin-top:2px;accent-color:#34cc88;flex:none}
 .lc-form .btn{width:100%;justify-content:center}
@@ -74,10 +75,11 @@ html:root{--faint:#768e82}
  <section class="lc-form" aria-labelledby="of-h">
   <form id="of" novalidate>
    <h2 id="of-h">Your details</h2>
-   <p class="sub">Fill this in and tap Send. WhatsApp opens with your details ready for me.</p>
+   <p class="sub">Fill this in and tap Send. WhatsApp opens with your details ready for me, then you send your photo with one tap.</p>
    <label class="lc-f"><span>Your name, as you want it on your website</span><input name="name" autocomplete="name" required></label>
    <label class="lc-f"><span>Your Bellver referral link</span><input name="ref" type="url" inputmode="url" placeholder="https://app.bellvercards.com?ref=..." required><small>In your Bellver dashboard, copy your invite link. Not a member yet? Register with the link of the person who told you about Bellver first.</small></label>
    <label class="lc-f"><span>Your WhatsApp number</span><input name="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567" required><small>With your country code. Visitors to your website will message you here.</small></label>
+   <label class="lc-f"><span>Your photo (head and shoulders)</span><input name="photo" type="file" accept="image/*" required class="lc-file"><small>Choose a clear photo from your gallery or take one now. It goes on your website.</small><img id="of-prev" alt="" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:50%;margin-top:10px;border:3px solid #f5b82e"></label>
    <label class="lc-f"><span>Your email <i>(optional)</i></span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
    <label class="lc-f"><span>Your Telegram link <i>(optional)</i></span><input name="tg" placeholder="https://t.me/yourname"></label>
    <label class="lc-f"><span>Who told you about this website? <i>(optional)</i></span><input name="via"></label>
@@ -86,9 +88,12 @@ html:root{--faint:#768e82}
    <button class="btn btn-go" type="submit">Send on WhatsApp</button>
   </form>
   <div class="lc-done" id="of-done" tabindex="-1">
-   <h2>Almost done!</h2>
-   <p class="sub">Tap send in WhatsApp, then send me a clear photo of yourself (head and shoulders) in the same chat. A short video of you is welcome too, for the top of your website.</p>
-   <div class="btn-row"><a class="btn btn-wa" id="of-again" href="https://wa.me/27721714626" target="_blank" rel="noopener">Open WhatsApp again</a></div>
+   <h2>Two quick taps</h2>
+   <p class="sub"><b>1.</b> In WhatsApp, tap send. Your details reach me.<br><b>2.</b> Come back here and tap the button below, choose <b>WhatsApp</b>, then my chat (MTG), and send your photo.</p>
+   <img id="of-prev2" alt="Your photo" style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin:6px auto 4px;display:block;border:3px solid #f5b82e">
+   <div class="btn-row"><button class="btn btn-wa" type="button" id="of-photo">Send my photo to MTG</button><a class="btn btn-ghost" id="of-again" href="https://wa.me/27721714626" target="_blank" rel="noopener">Open WhatsApp again</a></div>
+   <p class="sub" id="of-photo-note" style="display:none;margin-top:12px">Your phone cannot send it from here. Open your chat with MTG in WhatsApp and attach the photo there (tap the paperclip or camera).</p>
+   <p class="sub" style="margin-top:12px">A short video of you is welcome too, for the top of your website.</p>
   </div>
  </section>
 
@@ -106,11 +111,20 @@ html:root{--faint:#768e82}
     if(!/bellvercards\.com/i.test(v('ref'))||!/ref=/i.test(v('ref'))) return show('Please paste your Bellver referral link (it contains bellvercards.com and ref=).');
     if(v('wa').replace(/\D/g,'').length<8) return show('Please type your WhatsApp number with your country code.');
     if(v('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return show('Please check your email address, or leave it empty.');
+    if(!f.photo.files.length) return show('Please choose your photo.');
     if(!f.ok.checked) return show('Please tick the box about the price.');
-    var msg='Hi MTG, I would like my own Bellver website.\n\nName: '+v('name')+'\nReferral link: '+v('ref')+'\nWhatsApp: '+v('wa')+(v('email')?'\nEmail: '+v('email'):'')+(v('tg')?'\nTelegram: '+v('tg'):'')+(v('via')?'\nReferred by: '+v('via'):'')+'\n\nI will send my photo in this chat.';
+    var msg='Hi MTG, I would like my own Bellver website.\n\nName: '+v('name')+'\nReferral link: '+v('ref')+'\nWhatsApp: '+v('wa')+(v('email')?'\nEmail: '+v('email'):'')+(v('tg')?'\nTelegram: '+v('tg'):'')+(v('via')?'\nReferred by: '+v('via'):'')+'\n\nMy photo follows in this chat.';
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     document.getElementById('of-again').href=url;
     window.open(url,'_blank'); f.style.display='none'; done.style.display='block'; done.focus();
+    document.getElementById('of-prev2').src=URL.createObjectURL(f.photo.files[0]);
+  });
+  f.photo.addEventListener('change',function(){var i=document.getElementById('of-prev');if(f.photo.files[0]){i.src=URL.createObjectURL(f.photo.files[0]);i.style.display='block'}});
+  document.getElementById('of-photo').addEventListener('click',function(){
+    var file=f.photo.files[0], note=document.getElementById('of-photo-note');
+    var data={files:[file],text:'My photo for my Bellver website: '+f.name.value.trim()};
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share(data).catch(function(){});}
+    else{note.style.display='block';}
   });
 })();
 </script>
