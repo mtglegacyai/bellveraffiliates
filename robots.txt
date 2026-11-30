@@ -31,6 +31,7 @@ Disallow: /mikerudie/
 Disallow: /ronsantoro/
 Disallow: /richardbenoit/
 Disallow: /darrellporter/
+Disallow: /marka/
 Disallow: /william/
 
 Sitemap: https://bellveraffiliates.com/sitemap.xml
