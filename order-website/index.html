@@ -103,6 +103,7 @@ html:root{--faint:#768e82}
 (function(){
   var WA='27721714626';
   var f=document.getElementById('of'), err=document.getElementById('of-err'), done=document.getElementById('of-done');
+  try{var via=new URLSearchParams(location.search).get('via');if(via)f.via.value=via.slice(0,60);}catch(_){}
   function show(m){err.textContent=m;err.style.display='block';}
   f.addEventListener('submit',function(e){
     e.preventDefault(); err.style.display='none';
