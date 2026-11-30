@@ -29,6 +29,7 @@ Disallow: /DrRaShon/
 Disallow: /mercedes/
 Disallow: /mikerudie/
 Disallow: /ronsantoro/
+Disallow: /richardbenoit/
 Disallow: /william/
 
 Sitemap: https://bellveraffiliates.com/sitemap.xml
