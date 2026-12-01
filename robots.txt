@@ -32,6 +32,7 @@ Disallow: /ronsantoro/
 Disallow: /richardbenoit/
 Disallow: /darrellporter/
 Disallow: /marka/
+Disallow: /bradvarnell/
 Disallow: /william/
 
 Sitemap: https://bellveraffiliates.com/sitemap.xml
