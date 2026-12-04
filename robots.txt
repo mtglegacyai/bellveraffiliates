@@ -33,6 +33,7 @@ Disallow: /richardbenoit/
 Disallow: /darrellporter/
 Disallow: /marka/
 Disallow: /bradvarnell/
+Disallow: /chrislamont/
 Disallow: /william/
 
 Sitemap: https://bellveraffiliates.com/sitemap.xml
