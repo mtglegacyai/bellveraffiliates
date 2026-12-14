@@ -31,6 +31,7 @@ Disallow: /mikerudie/
 Disallow: /ronsantoro/
 Disallow: /richardbenoit/
 Disallow: /darrellporter/
+Disallow: /russcurran/
 Disallow: /marka/
 Disallow: /bradvarnell/
 Disallow: /chrislamont/
