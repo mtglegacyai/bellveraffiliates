@@ -475,20 +475,21 @@
 @font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html:root{--faint:#768e82}
-/* side menu buttons: brand colours, MTG pages only */
+/* side menu buttons: brand colour outlines on the original background, MTG pages only */
 .bv-own .srow{gap:8px}
-.bv-own .srow .slink{min-height:42px;border:2px solid var(--bc);background:var(--bg1);color:var(--fc);font-weight:800;transition:filter .2s,box-shadow .2s}
-.bv-own .srow .slink svg{width:17px;height:17px}
-.bv-own .srow .slink:hover{border-color:var(--bc);background:var(--bg1);color:var(--fc);filter:brightness(1.1);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.bv-own .srow .slink{position:relative;min-height:42px;border:2px solid var(--bc);color:var(--text);font-weight:800}
+.bv-own .srow .slink svg{width:17px;height:17px;color:var(--bc)}
+.bv-own .srow .slink:hover{border-color:var(--bc);background:rgba(255,255,255,.07);color:#fff}
 .bv-own .srow .slink:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.bv-own .srow a[href*="/login"]{--bg1:#fcbf24;--bc:#ffe69a;--fc:#1c1300}
-.bv-own .srow a[href*="wa.me"]{--bg1:#25d366;--bc:#b4f7cd;--fc:#03210f}
-.bv-own .srow a[href*="t.me/"]{--bg1:#0d74ad;--bc:#6fd0ff;--fc:#fff}
-.bv-own .srow a[href*="ref=mtg"]{--bg1:#0d5c3a;--bc:#34cc88;--fc:#fff}
-.bv-own .srow a[href*="/cards/"]{--bg1:#6536c9;--bc:#c3a6ff;--fc:#fff}
-.bv-own .srow a[href*="youtube.com"]{--bg1:#d90000;--bc:#ff9d9d;--fc:#fff}
-.bv-own .srow a[href*="tiktok.com"],.bv-own .srow a[href*="tiktok.com"]:hover{--fc:#fff;border:2px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(100deg,#25f4ee 35%,#fe2c55 65%) border-box}
-.bv-own .srow a[href*="tiktok.com"] svg{overflow:visible;filter:drop-shadow(-1px -.6px 0 #25f4ee) drop-shadow(1px .6px 0 #fe2c55)}
+.bv-own .srow a[href*="/login"]{--bc:#fcbf24}
+.bv-own .srow a[href*="wa.me"]{--bc:#25d366}
+.bv-own .srow a[href*="t.me/"]{--bc:#2aabee}
+.bv-own .srow a[href*="ref=mtg"]{--bc:#36c296}
+.bv-own .srow a[href*="/cards/"]{--bc:#a77bff}
+.bv-own .srow a[href*="youtube.com"]{--bc:#ff3b3b}
+.bv-own .srow a[href*="tiktok.com"],.bv-own .srow a[href*="tiktok.com"]:hover{--bc:transparent}
+.bv-own .srow a[href*="tiktok.com"]::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:10px;background:linear-gradient(100deg,#25f4ee 35%,#fe2c55 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.bv-own .srow a[href*="tiktok.com"] svg{color:#fff;overflow:visible;filter:drop-shadow(-1px -.6px 0 #25f4ee) drop-shadow(1px .6px 0 #fe2c55)}
 </style>
 
 <link rel="stylesheet" href="/assets/bellver.css?v=ff0b1fa8">
