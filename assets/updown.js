@@ -143,14 +143,15 @@ ready(function () {
   var tick = false;
   function paint() {
     tick = false;
-    var y = w.scrollY || html.scrollTop, vh = w.innerHeight || html.clientHeight, max = html.scrollHeight - vh;
+    var y = w.scrollY || html.scrollTop, vh = w.innerHeight || html.clientHeight, vw = html.clientWidth || w.innerWidth, max = html.scrollHeight - vh;
     var long = html.scrollHeight > vh * 2.1;
     if (own) up.classList.toggle('mtg-on', long && y > vh * 0.6);
     var cs = getComputedStyle(up), ub = parseFloat(cs.bottom) || 18, ur = parseFloat(cs.right) || 18, uh = up.offsetHeight || 48;
     var shown = upShown(), ru = up.getBoundingClientRect();
     // Up shown: right above it, wherever its page has moved it (some lift it off a bar or the footer); hidden: in its place
     var b = shown && ru.height ? Math.max(ub + uh + GAP, vh - ru.top + GAP) : ub;
-    if (shown && ru.width) ur = Math.max(0, (w.innerWidth || html.clientWidth) - ru.right + (ru.width - (dn.offsetWidth || ru.width)) / 2);
+    // (clientWidth, not innerWidth: a computer's scroll bar is not part of the page, and counting it put Down 15px to the left of Up; MTG, 26 Dec 2026)
+    if (shown && ru.width) ur = Math.max(0, vw - ru.right + (ru.width - (dn.offsetWidth || ru.width)) / 2);
     dn.style.setProperty('position', 'fixed', 'important');
     dn.style.setProperty('right', ur + 'px', 'important');
     dn.style.setProperty('left', 'auto', 'important');
@@ -159,7 +160,7 @@ ready(function () {
     dn.style.setProperty('margin', '0', 'important');
     var want = long && y < max - 80;
     if (want) {                                       // never on the picture of a video
-      var vw = w.innerWidth, s = dn.offsetWidth || uh;
+      var s = dn.offsetWidth || uh;
       want = !onVideo({ top: vh - b - s, bottom: vh - b, left: vw - ur - s, right: vw - ur });
     }
     dn.classList.toggle('mtg-on', want);
